@@ -1,0 +1,396 @@
+\documentclass{article}[12pt]
+\usepackage[a4paper]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{cancel}
+\usepackage{hyperref}
+\usepackage{mathdots}
+
+\graphicspath{{./graphics}}
+\hypersetup{colorlinks=true, linkcolor=blue}
+
+% This TeX is an abomination unto God
+
+\begin{document}
+\tableofcontents
+\newpage
+\setlength{\parskip}{12pt}
+\section{Notation for this Document}
+\begin{itemize}
+    \item $X \implies Y$ means that statement X implies statement Y. This means if X is true then Y is true or if X is false then Y is false.
+    \item $X \iff Y$ means that X is true if and only if Y is true. This is a double implication meaning $X \implies Y$ and $Y \implies X$. So if one if true the the other is and vice versa for falsity
+    \item $\therefore$ means therefore
+\end{itemize}
+
+\section{Pert Diagrams and Time to Complete a Task}
+To calculate the total time necessary to complete a task given the task can be broken down into subtasks we use a PERT diagram. Refer to the table below to see a list of tasks used in the diagram.
+
+{\centering
+\begin{tabular}{|c|c|c|}
+\hline
+Tasks & Time & Preceding Tasks \\
+\hline
+A & 5 & None \\
+B & 6 & A \\
+C & 7 & A \\
+D & 7 & B \\
+E & 8 & B, C \\
+F & 7 & C \\
+G & 6 & D, E, F \\
+\hline
+\end{tabular}
+
+\includegraphics[width=\linewidth]{pertdiagram.png}
+}
+
+To solve a PERT diagram do the following
+
+\begin{itemize}
+    \item Start at the nodes that have no preceding nodes label that node xv where x is the node's name (e\@.g\@. A) and v is the value of that node (e\@.g\@. 5)
+    \item For any node adjacent to the previous node label it with the preceding node followed by the value in the node plus the value of the preceding node. If a node already has a label, replace the label with a different predecessor and value if the value is greater than the current label's value
+    \item Repeat until you have done this for every node, then your final node will hold the total time for the task (e\@.g\@. 26)
+\end{itemize}
+
+\section{Sets}
+\subsection{Set Properties and Operations}
+Sets are an unordered collection of non-repeating elements. A set is denoted as $S = \begin{Bmatrix}1, ~ 2, ~ 3\end{Bmatrix}$
+
+Two sets are said to be equivilent if they both contain all the same elements
+\[S = \begin{Bmatrix}1, 2, 3, 3\end{Bmatrix} = \begin{Bmatrix}1, 2, 3\end{Bmatrix} \]
+\[T = \begin{Bmatrix}1, 3, 2\end{Bmatrix} = \begin{Bmatrix}1, 2, 3\end{Bmatrix} \]
+\[S = T\]
+
+The null set is a set that contains no elements and is denoted $\emptyset = \begin{Bmatrix}\null\end{Bmatrix}$ \\
+
+Each value in a set is known as a member of that set denoted with $\in$
+\[S = \begin{Bmatrix}1, 2, 3\end{Bmatrix} \]
+\[1 \in S \]
+\[4 \notin S \]
+
+A set S is a subset of T if and only if all elements in S are contained in T denoted $\subseteq$
+\[S = \begin{Bmatrix}1, 2, 3\end{Bmatrix} \]
+\[T = \begin{Bmatrix}1, 2, 3, 4, 5\end{Bmatrix} \]
+\[S \subseteq T \]
+\[T \not\subseteq S\]
+\[\emptyset \subseteq S, T\]
+
+The cardinality of a set is the number of elements in the set denoted $|S|$
+
+\[S = \begin{Bmatrix}1, 2, 5\end{Bmatrix}\]
+\[|S| = 3 \]
+\[|\emptyset| = 0\]
+
+The number of subsets of any set is $2^{|S|}$. This idea pops up again when it comes to combinations and permutations. In cases where we are selecting from n objects which each have 2 options the number of unique arrangements (where order matters) is $2^n$. Common examples include n-bit strings or salads where you can select to either have some item on it or not (croutons or no croutons, spinach or no spinach, etc\@.) \\
+
+The union of two sets is a set containing all the items from two sets and the operation is denoted $\cup$
+\[S = \begin{Bmatrix}1, 2\end{Bmatrix}\]
+\[T = \begin{Bmatrix}2, 3, 4\end{Bmatrix}\]
+\[S \cup T = \begin{Bmatrix}1, 2, 3, 4\end{Bmatrix} \]
+
+The intersection of two sets is a set containing only the items that exist in both sets and is denoted $\cap$
+\[S = \begin{Bmatrix}1, 2\end{Bmatrix}\]
+\[T = \begin{Bmatrix}2, 3, 4\end{Bmatrix}\]
+\[S \cap T = \begin{Bmatrix}2\end{Bmatrix} \]
+
+If the intersection between two sets is the null set then the two sets are said to be disjoint \\
+
+The difference between two sets is all the elements in the left set that are not in the right set
+\[S = \begin{Bmatrix}1, 2\end{Bmatrix}\]
+\[T = \begin{Bmatrix}2, 3, 4\end{Bmatrix}\]
+\[S - T = \begin{Bmatrix}1\end{Bmatrix}\]
+\[T - S = \begin{Bmatrix}3, 4\end{Bmatrix}\]
+
+The universal set is a set containing all the elements contained in all sets being considered and is denoted with $U$
+\[S = \begin{Bmatrix}1, 2\end{Bmatrix}\]
+\[T = \begin{Bmatrix}2, 3, 4\end{Bmatrix}\]
+\[U = \begin{Bmatrix}1, 2, 3, 4\end{Bmatrix}\]
+
+The compliment of a set S is all the elements in the universal set that are not in set S denoted $\overline{S}$
+\[S = \begin{Bmatrix}1, 2\end{Bmatrix}\]
+\[T = \begin{Bmatrix}2, 3, 4\end{Bmatrix}\]
+\[U = \begin{Bmatrix}1, 2, 3, 4\end{Bmatrix}\]
+\[\overline{S} = U - S = \begin{Bmatrix}3, 4\end{Bmatrix}\]
+
+The cartesian product of two sets S and T is a set containing every ordered pair of (a, b) where $a \in S$ and $b \in T$ and is denoted $\times$
+\[S = \begin{Bmatrix}1, 2\end{Bmatrix}\]
+\[T = \begin{Bmatrix}2, 3, 4\end{Bmatrix}\]
+\[S \times T = \begin{Bmatrix}(1, 2), (1, 3), (1, 4), (2, 2), (2, 3), (2, 4)\end{Bmatrix}\]
+
+Demorgan's laws include two special properties of sets and are defined for two sets S and T, these properties are listed below
+\[\overline{A \cup B} = \overline{A} \cap \overline{B}\]
+\[\overline{A \cap B} = \overline{A} \cup \overline{B}\]
+
+\subsection{Set Relations, Equivilence Classes, and Partitions}
+A relation $R$ from set $A$ to set $B$ is a subset of $A \times B$ that relates the two sets in some way (e\@.g\@. students to majors). If a value $x$ relates to a value $y$ it may be written as $xRy$
+\[A = \begin{Bmatrix}Dan, Kyle, Paul\end{Bmatrix}\]
+\[B = \begin{Bmatrix}Math, Comp Sci, English\end{Bmatrix}\]
+\[R = \begin{Bmatrix}(Dan, Math), (Paul, Math), (Paul, Comp Sci), (Kyle, Math)\end{Bmatrix}\]
+\[R \subseteq A \times B\]
+
+An equivilence relation $R$ is a relation on a set $S$ that satisfies all three properties below
+\begin{itemize}
+    \item Reflexive --- For every element x in S there exists some element $(x, x) \in R$
+    \item Symmetric --- For every $(x, y) \in R$ there exists some $(y, x) \in R$
+    \item Transitive --- If $(x,y), (y, z) \in R$ there exists some $(x, z) \in R$
+\end{itemize}
+
+In easier to understand terms. A relation is reflexive if every value is equal to itself. So every element in the original set should be in the relation listed as being equal to itself $(x, x)$. This is how the set of integers works. Every integer number is equal to itself making the set of integers a reflexive relation. Symmetric says that if x is equal to y, y must also be equal to x. Lastly transitive says that if x is equal to y and y is equal to z then x must also be equal to z. \\
+
+{
+\centering
+Reflexive
+\[x = x\]
+}
+
+{
+\centering
+Symmetric
+\[x = y \iff y = x \]
+}
+
+{
+\centering
+Transitive
+\[x = y, y = z \implies x = z \]
+}
+
+An equivilence class $\begin{bmatrix}t\end{bmatrix}$ is a set containing all elements $x$ that are equivilent to $t$ in an equivilence relation $R$ (i\@.\@. all element x taken from $(t, x) \in R$). Equivilence classes must be disjoing meaning if one equivilence class contains an element then there is no equivilence class for that element, see below.
+
+\[R = \begin{Bmatrix}(a, a), (a, b), (b, b), (b, a), (c, c)\end{Bmatrix}\]
+\[\begin{bmatrix}a\end{bmatrix} = {a, b}\]
+{\centering Because $b \in \begin{bmatrix}a\end{bmatrix}$ we can't also have a class for b. We could have a class for b if we removed a's class}
+\[\cancel{\begin{bmatrix}b\end{bmatrix} = {2, 1}}\] 
+\[\begin{bmatrix}c\end{bmatrix} = {c}\]
+
+These equivilence classes form what's called a partition. A partition of a set $S$ is a collection of subsets of $S$ whose union is $S$
+
+\[S = \begin{Bmatrix}1, 2, 3, 4\end{Bmatrix}\]
+\[T = \begin{Bmatrix}1, 2\end{Bmatrix}\]
+\[V = \begin{Bmatrix}3\end{Bmatrix}\]
+\[W = \begin{Bmatrix}4\end{Bmatrix}\]
+\[\therefore\text{T, U, V are a partition of S}\]
+
+\subsection{Functions}
+A function $f$ from sets $X$ to $Y$ is a relation of $X$ to $Y$ such that for every value in $X$ there exists exactly one value in $Y$ that it maps to. In other words a function takes all the values from one set($X$) and maps each one to exactly one item from the other set ($Y$). $X$ is said to be the domain and $Y$ is the codomain. A function must contain every element from the domain but does not require every element from the codomain. The range is a set containing all the values that the set $X$ maps to and every item in the range must also be in the codomain making the range a subset of the codomain.
+
+\[X = \begin{Bmatrix}0, 1, 2, 3, 4\end{Bmatrix} \]
+\[Y = \begin{Bmatrix}0, 1, 2, 3, 4, 5, 6, 7, 8\end{Bmatrix} \]
+\[f = \begin{Bmatrix}(0, 0), (1, 2), (2, 4), (3, 6), (4, 8)\end{Bmatrix}\]
+
+\[\text{Domain: } \begin{Bmatrix}0, 1, 2, 3, 4\end{Bmatrix} \]
+\[\text{Codomain: } \begin{Bmatrix}0, 1, 2, 3, 4, 5, 6, 7, 8\end{Bmatrix} \]
+\[\text{Range: } \begin{Bmatrix}0, 2, 4, 6, 8\end{Bmatrix} \]
+
+The function f takes the x value and doubles it meaning the function can also be written as
+\[X = \begin{Bmatrix}0, 1, 2, 3, 4\end{Bmatrix} \]
+\[Y = \begin{Bmatrix}0, 1, 2, 3, 4, 5, 6, 7, 8\end{Bmatrix} \]
+\[f : X \rightarrow Y \text{ by } f(x) = 2x\]
+
+There are three types of functions
+\begin{itemize}
+    \item Onto --- Every element in the codomain is also in the range
+    \item One-to-One --- Each element in the range comes from exactly one element in the domain (each y value is unique to one x)
+    \item One-to-One Correspondance --- Both Onto and One-to-One
+\end{itemize}
+
+If a function $f$ is a one-to-one correspondance then we can find its inverse denoted $f^{-1}$. To find this we swap the x values with the y's
+
+\[f(x) = 2x + 3 \implies x = 2f^{-1}(x) + 3 \implies f^{-1}(x) = \frac{x-3}{2}\]
+
+If a function $f : X \rightarrow Y$ and another function $g : Y \rightarrow Z$ then the function $gf : X \rightarrow Z$ is a composition of $g$ and $f$ also written $g \circ f$ or $g(f(x))$. To find the value of a a composed function $g(f(x))$ we first plug $x$ into function $f$ then take what we get and plug it into $g$. 
+
+\[f = \begin{Bmatrix}(0, 1), (1, 2), (2, 3), (3, 4)\end{Bmatrix}\]
+\[g = \begin{Bmatrix}(0, 0), (1, 2), (2, 4), (3, 6), (4, 8)\end{Bmatrix}\]
+\[gf = \begin{Bmatrix}(0, 2), (1, 4), (2, 6), (3, 8)\end{Bmatrix}\]
+
+We can also write this using function notation
+\[f(x) = x + 1\]
+\[g(x) = x \cdot 2\]
+\[g(f(x)) = g(x + 1) = (x + 1) \cdot 2 = 2x + 2\]
+
+\section{Mathematic Induction}
+\subsection{Recursion}
+A recursive sequence is a sequence whose next value depends on the previous one. An example is the fibonacci sequence below
+
+\[x_1 = 1\]
+\[x_2 = 1\]
+\[x_n = x_{n-2} + x_{n-1} \quad n > 2\]
+
+With the sequence given the third and fourth elements would be
+\[x_3 = x_{3-2} + x_{3-1} = x_1 + x_2 = 1 + 1 = 2 \]
+\[x_4 = x_{4-2} + x_{4-1} = x_2 + x_3 = 1 + 2 = 3 \]
+
+A Fibonacci-like sequence uses the same formula for $x_n$ but chooses different starting values for $x_1$ and $x_2$
+
+\subsection{Induction}
+Mathematical Induction is a method for proving a statement using recursion. The basic idea behind it is that if the statement is true for $n_0$ and the statement is true for some $k > n_0$ then the statement must also hold true for $k + 1$ and all further numbers. The steps for the process are listed below and an example provided.
+\begin{itemize}
+    \item Prove the base case --- Show the statement is true for $n_0$, your smallest value
+    \item Inductive Hypothesis --- State your assumption that it is true for the first $k$ values
+    \item Inductive Step --- Show the statement is true for k + 1
+    \item Conclusion --- Formalize the conclusion for the proof
+\end{itemize}
+
+Below is a worked out example of the process
+
+\[\text{Prove the sum of the first n odd numbers is} n^2\]
+Base Case
+\[n_0 = 1 \text{ The first odd number}\]
+\[n = 1 \text{ The index of the first odd number}\]
+\[\text{Is } n_0 = n^2 \text{ true?}\]
+\[1 = 1^2 \checkmark\]
+Inductive Hypothesis
+
+\underline{Assume} the sum of the first $k$ odd numbers is $k^2$ where $k \geq 1$
+\[ \]
+Inductive Step
+
+\underline{Show} the sum of the first $k + 1$ terms is ${(k+1)}^2$
+
+Note: The kth odd number is $2k - 1$
+\[RHS = {(k+1)}^2 \]
+\[LHS = 1 + 3 + 5 + \cdots + 2k - 1 + (2(k + 1) - 1)\]
+\[LHS = k^2 + (2(k + 1) - 1) \text{ by inductive hypothesis}\]
+\[LHS = k^2 + 2k + 1 = {(k + 1)}^2\]
+\[LHS = {(k + 1)}^2\ = RHS \checkmark\]
+
+Conclusion
+
+\underline{Therefore} the sum of the first n odd numbers is $n^2$ by mathematical induction ${}_\blacksquare$
+\[ \]
+
+That's the end of the proof by mathematical induction. The inductive step will always use your inductive hypothesis to prove it. You can see the exact step I use the inductive hypothesis to erase a large portion of the equation. We can sub in the inductive hypothesis since we've proved the base case is true. We know for at least the first value that the statement is true so we know the statement is true for the first k elements where k could be at least one (if the base case is the only one it's true for) or for every number up until a point $k > 1$. So we've ensured that up until some general value $k$ the statement is true. The $2(k + 1) - 1$ value is the first element after k so this statment does not disappear when we sub in our inductive hypothesis since it's 1 bigger than k. After subbing in just work the result out until it matches the statement being made. In our case we needed to show that the $k + 1$ odd number was ${(k + 1)}^2$. 
+
+The three dots before te $2k + 1$ just indicate that it's an infinite sequence of all the odd numbers. We wrote out a few odd numbers then wrote three dots and a function that can be used to get the odd value at a certain point. This is just the definition of the sequence of all odd numbers. This is the purpose of that note and it also allowed us to write out a function for what the $k + 1$ odd number would be in terms of $k$ which was $2(k + 1) - 1$
+
+In general the left hand side (LHS) will be your sequence you are trying to morph and the right hand side (RHS) is the statement for $k + 1$. Additionally your inductive hypothesis should state that we are assuming and the conclusion should contain a conclusory word like therefore. You can end your proof with a little symbol like a black square.
+
+\section{Combinations and Permutations}
+\subsection{Multiplication, Addition, and Pigeon Hole Principles}
+The multiplication principle states that a procedure with k steps where step 1 can be done in $n_1$ ways, step 2 in $n_2$ ways, and step k in $n_k$ ways then the procedure can be done in $n_1 \times n_2 \times \cdots \times n_k$ ways. Below is a fleshed out example of this in practice
+
+Jeremy wants to create a document for his English writing class. He wants to make the document look pretty and has a few ideas of how the document could look. Jeremy has his eye on 3 backgrounds, 4 font styles, and 3 font colors. How many ways can he format the document from these options if his document can have one background, one font style, \underline{and} one font color
+
+Step 1: Background --- can be done in 3 ways ($n_1 = 3$)
+
+Step 2: Font Style --- can be done in 4 ways ($n_2 = 4$)
+
+Step 3: Font Color --- can be done in 3 ways ($n_3 = 3$)
+
+Total Ways $= n_1 \times n_2 \times n_3 = 3 \times 4 \times 3 = 36$
+
+The multiplication principle is often accompanied by the word `and' somewhere in the question.
+
+The additional principle states that if there are $n_1$ ways to select one item, $n_2$ ways to select a different item, or $n_k$ ways to select the kth item then there are $n_1 + n_2 + \cdots + n_k$ ways to pick an item. Below is a worked out example of this principle
+
+Holly is deciding on a drink to order at a resturant. The resturant has 12 varities of soda, black tea, 4 varities of alcohol, and water. If Holly only wants to order one drink, how many types of drinks can she order.
+
+Item 1: Soda --- 12 varieties ($n_1 = 12$)
+
+Item 2: Black Tea --- 1 variety ($n_2 = 1$)
+
+Item 3: Alcohol --- 4 varieties ($n_3 = 4$)
+
+Item 4: Water --- 1 variety ($n_4 = 1$)
+
+Total Ways = $n_1 + n_2 + n_3 + n_4 = 12 + 1 + 4 + 1 = 18$
+
+Here Holly can order a soda \underline{or} tea \underline{or} alcohol \underline{or} water. This means the total number of choices is the total number of drinks by the addition priniciple. Often times the addition principle will be accompanied by the word `or'.
+
+The pigeon hole principle states that if the number of items is more than k times the number of containers for those items then some container must have at least $k + 1$ items. In other words, if we have more items than containers some containers are going to need to store more items.
+
+Say Abe has 5 pairs of blue sock and 4 pairs of black socks in a drawer. Abe does not fold his socks together so they remain strewn about randomly in the drawer. How many socks must Abe pull out before he absolutely has a pair of blue socks.
+
+In the worst case Abe pulls out all his black socks (8 socks) before pulling out 2 blue socks. Making the total needed to gurantee a pair of blue socks at 10 socks.
+
+\subsection{Permutations and Combinations without Repetition}
+A permutation of a set is an ordering of its elements. With permutations the order of the elements matters. 
+
+Theorem: There are exactly $n!$ permutations of a set of n distinct objects (see example below)
+
+Consider the string of characters `How are u'. How many distinct phrases can be formed from the characters of the string if all character must be used (spaces are not part of string).
+
+In this example all characters are distinct and there are no repeats, we also must use all character of the string. This question can be solved with both the theorem or multiplication principle, both are shown below
+
+Total Character: 7
+
+Multiplication Principle
+
+\[n_0 = 7 \text{ (7 options for the first character)}\]
+\[n_1 = 6 \text{ (6 options remain for the second)}\]
+\[n_2 = 5\]
+\[\vdots\]
+\[n_6 = 1\]
+Total Ways: $n_0 \times n_1 \times n_2 \times \cdots \times n_6 = 7 \times 6 \times 5 \times \cdots \times 1 = 7!$
+
+By Theorem
+
+Total Ways: $7!$
+
+Both ways of doing this result in the same answer but one is far quicker to execute.
+
+Theorem: The number of ways to \underline{order} $k$ objects taken from $n$ distinct objects is
+\[P(n, k) = \frac{n!}{(n-k)!}\]
+
+This formula starts by figuring out how many ways there are to arrange all n objects and divides that by the number of ways to arrange all the objects outside of what you are pulling. So say we have 5 objects and we are pulling 3
+
+Total Ways to Pull Out All Objects: $5! = 120$
+
+Total Ways to Pull Out the Remaining Objects After Removing our 3: $(5-3)! = 2$
+
+Since we aren't taking out the last 2 objects we can remove those from how many ways there are to pull out objects, leaving just the number of ways to pull out the 3 objects.
+
+This is our permutation function and will be used often when we need to find out how many ways there are to select k objects from n where the order we select them matters. Let's look at an example in practice
+
+A director will cast 8 students from 12 and assign 6 students from a different 10 for backstage. How many ways can she select these students
+
+This problem uses the multiplication principle again as she needs to select 8 from 12 \underline{and} 6 from 10. So we'll split it into two parts ($T_1$ and $T_2$). We also use permutations here since the order of students matters as each role in cast and backstage is unique (two people aren't being cast for the same role or assigned to the same backstage task)
+
+\[T_1 = P(12, 8) = \frac{12!}{(12-8)!} = \frac{12!}{4!}\]
+\[T_2 = P(10, 6) = \frac{10!}{(10-6)!} = \frac{10!}{4!}\]
+
+Total Ways: $T_1 \times T_2 = $ A very large number
+
+Theorem: The number of ways to \underline{choose} $k$ objects taken from $n$ distinct objects, without regard to the order, is
+\[C(n, k) = \frac{n!}{(n-k)!k!}\]
+
+You'll notice this is very similar to a permutation but instead order does not matter here. We ensure this by dividing out the number of ways to arrange the items we're picking out ($k!$). This leaves us with just the number of ways to choose k objects from n. Let's go back to the previous problem but adjust it a little bit.
+
+A director will select 8 students from 12 to cast as extras for the lead role and assign 6 students from a different 10 for props. How many ways can she select these students.
+
+Now we have 8 students all being cast as extras for the same role so the order no longer matters as they are no longer being cast to different roles. Instead the director is just choosing 8 from 12 for the same role. The backstage no longer matters as everyone is being assigned to props without any specific role so order doesn't matter here either. Now this becomes a problem of combinatorials rather than permuatations.
+
+\[T_1 = C(12, 8) = \frac{12!}{(12-8)!8!}\]
+\[T_2 = C(10, 6) = \frac{10!}{(10-6)!6!}\]
+
+Total Ways: $T_1 \times T_2$.
+
+\subsection{Pascal's Triangle}
+Pascals triangle is a pyramid following the pattern shown below
+
+{
+    \centering
+    1 \\
+    1 \quad 1 \\
+    1 \quad 2 \quad 1 \\
+    1 \quad 3 \quad 3 \quad 1 \\
+    1 \quad 4 \quad 6 \quad 4 \quad 1 \\
+    $\iddots$ \quad $\cdots$ \quad $\cdots$ \quad $\cdots$ \quad $\ddots$ \\
+}
+
+You'll note that each element is the sum of the two elements it is between in the upper row. This triangle shows the coefficients of polynomial expressions.
+\[{(x+y)}^1 = row_2 = \begin{Bmatrix}1, 1\end{Bmatrix} \therefore \text{the coefficient of } x^1y^0 = 1 \text{ and the coefficient of } x^0y^1 = 1\]
+\[{(x+y)}^2 = row_3 = \begin{Bmatrix}1, 2, 1\end{Bmatrix} \therefore \text{the coefficients of } x^2y^0 = 1, x^1y^1 = 2, x^0y^2 = 1 \]
+
+Each element of Pascal's triangle follows a pattern of combinatorials which simplify the process of getting coefficients of polynomials. The polynomial expansion written with it's coefficients as combinatorials (Binomial Theorem) is shown below
+\[{(x+y)}^n = C(n, 0)x^{n}y^0 + C(n, 1)x^{n-1}y^1 + C(n, 2)x^{n-2}y^2 + \cdots + C(n, n)x^0y^n\]
+
+\subsection{Permutations and Combinations with Repetition}
+
+
+
+
+
+
+\end{document}
