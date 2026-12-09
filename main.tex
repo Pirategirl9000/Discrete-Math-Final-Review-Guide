@@ -466,10 +466,69 @@ Note that these formulas work when selecting all elements of $n$ (when $k = n$) 
 When finding the permutations of a set that has some non-distinct elements the number of arrangments $n!$ by the number of arrangments of each non-unique element ($(n_1)!$) making the formula
 \[\frac{n!}{(n_1)!(n_2)!\cdots(n_k)!} \]
 
-\section{Probability}
+\subsection{Probability}
+Probability follows naturally from permuatations and combinations.
 
+An experiment is ome procedure that results in an outcome
 
+The sample space, denoted $S$, is the set of all possible outcomes of an experiment. In other words the sample space is a set containing everything that could happen in an experiment.
 
+An Event, denoted $E$, is a subset of the sample space. The event is typically what we are checking to see the probability of occurance.
+
+Theorem: The probability of an event E with sample space S is $P(E) = \frac{|E|}{|S|}$
+
+This means the probability of an event occuring is the cardinality of the event set divided by the cardinality of the sample space. In simpler terms it's all the ways the event can occur divided by all the things that can happen. Sometimes to find the event or sample space we will have to use combinatorials, permutations, and our three fundamental principles (addition, multiplication, pigeon hole).
+
+\section{Recurrance Relations}
+A recurrance relation is an equation that relates the nth term of a sequence to previous terms. Earlier we saw this with the Fibonacci sequence. This section focuses on finding equations that can represent these recurrance relations with needing to recurse each time we want to find the nth value.
+
+\subsection{Solve by Iteration}
+To find a formula for a recurrance relation we can use one method called iteration. First we must look at an equation that is used to solve these relations.
+
+\[1 + x + x^2 + x^3 + \cdots + x^k = \frac{x^{k+1} - 1}{x - 1}\]
+
+This equation is pivotal in solving by iteration so don't forget it.
+
+To solve by iterating we will calculate out the first few terms in the sequence and combine them by powers. So if we see $7 * 7$ we should instead write this as $7^2$. This will allow us to work the equation into the form above. Let's look at an example
+
+\[S_n = 2S_{n-1} + 10 \qquad n \geq 1 \qquad S_0 = -4\]
+\[S_0 = -4\]
+\[S_1 =\quad 2S_0 + 10 =\quad 2(-4) + 10\]
+\[S_2 =\quad 2S_1 + 10 =\quad 2(2(-4) + 10) + 10 =\quad 2^2(-4) + 2(10) + 10\]
+\[S_3 =\quad 2S_2 + 10 =\quad 2(2^2(-4) + 2(10) + 10) + 10 =\quad 2^3(-4) + 2^2(10) + 2(10) + 10\]
+
+Now we can see the pattern and write it down
+\[S_n = 2^n(-4) + 10(\frac{2^{n-1+1} - 1}{2-1})\]
+\[\parallel \]
+\[S_n = 2^n(-4) + 10(\frac{2^n - 1}{1})\]
+\[\parallel \]
+\[S_n = 2^n(-4) + 2^n(10) - 10\]
+\[\parallel \]
+\[S_n = 2^n(6) - 10 \]
+
+We start by noticing that we have a power of 2 to whatever element number, n, of S we are on multiplied by $-4$ so that becomes $2^n(-4)$. The other part uses the equation earlier I mentioned was important. From there it's just algebra until you simplify it into a nice form.
+
+\subsection{Solve by Difference Equations}
+Another method for solving recurrance relations is to use difference equations. These are far easier to perform but require memorizing a formula. Below are the two variants of this
+
+Given a recurrance relation of the form $S_n = aS_{n-1} + b$ with initial condition $S_0$
+\[S_n = S_0 + nb \quad \text{when } a = 1\]
+\[S_n = a^n(S_0 + c) - c \quad \text{when } a \neq 1 \quad\text{Where } c = \frac{b}{a-1}\]
+
+Make sure you have the proper $a$ value for the formula you are applying
+
+\[S_n = 2S_{n-1} + 10 \quad S_0 = -4\]
+\[a = 2\]
+\[b = 10\]
+\[c = \frac{b}{a-1} = \frac{10}{2-1} = 10 \]
+
+\[S_n = a^n(S_0 + c) - c = 2^n(-4 + 10) - 10\]
+\[\parallel\]
+\[S_n = 2^n(6) - 10\]
+
+You'll notice this is the same proble we did earlier with solving by iteration and we got the same result showing that we did both correctly.
+
+\section{Graph Theory}
 
 
 
