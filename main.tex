@@ -386,7 +386,87 @@ You'll note that each element is the sum of the two elements it is between in th
 Each element of Pascal's triangle follows a pattern of combinatorials which simplify the process of getting coefficients of polynomials. The polynomial expansion written with it's coefficients as combinatorials (Binomial Theorem) is shown below
 \[{(x+y)}^n = C(n, 0)x^{n}y^0 + C(n, 1)x^{n-1}y^1 + C(n, 2)x^{n-2}y^2 + \cdots + C(n, n)x^0y^n\]
 
-\subsection{Permutations and Combinations with Repetition}
+\subsection{Permutations and Combinations with Repetition and Non-Distinction}
+Theorem: The number of arrangements of k objects from n distinct objects when repetition is allowed is $n^k$
+
+How many arrangments of four letter strings can be formed from the letters of the alphabet
+
+Here the order of the letters matters so it's a permutation. Additionally using one letter of the alphabet does not prevent that letter from being used again. There are also 26 letters in the English alphabet meaning each letter can be one of 26. This means by multiplication principle we have
+
+Total Arrangments: $26 \times 26 \times 26 \times 26 = 26^4$
+
+As we can see this theorem is a a shortcut for the multiplication principle. If you can't remember a formula it may help to take a step back and just think of your three principles (pigeon hole, addition, and multiplication).
+
+Theorem: Given a collection of $S$ objects of $k$ types where $n_1$ are alike (not distinct), $n_2$ are alike, and $n_k$ are alike, the number of unique arrangments is
+\[\frac{n!}{(n_1)!(n_2)!\cdots(n_k)!} \]
+
+This theorem allows us to get the number of unique orderings where not all items are distinct. It works by first finding all the orderings of the objects assuming they are all distinct ($n!$), then it divides out all the elements that repeat.
+
+How many unique arrangments are there of the letters of the phrase `wheelwell'
+
+This example differs from an earlier one as this one includes repeat letters. We can't simply do the number of letter factorial since not every item is distinct. Instead we need to divide out those repeated letters
+
+Total letters: 9
+
+Total w's: 2
+
+Total h's: 1
+
+Total e's: 3
+
+Total l's: 3
+
+Total Unique Arrangments: $\frac{9!}{2!1!3!3!} = \frac{9!}{2!3!3!} = 5040$
+
+Stars and Bars is a type of combinatorial problem where you are selecting a finite amount of items from several types of items which are infinite. It's called stars and bars as the problem is about figuring out where to draw the bars amongst the stars. Let's look at an example.
+
+A server takes a drink order. Each of 7 customers choose 1 drink of coffee, tea, or water. How many different orders for the table can the server give the kitchen
+
+First we'll classify this problem by whether order matters. While the problem uses the word `orders' this problem is not an ordered one. The order the server writes the drinks on the kitchen order does not matter as the kitchen does not need to know the order the drinks were ordered. 
+
+We'll also notice that there are three options: coffee, tea, and water. The kitchen has an infinite amount of coffee, tea, and water and multiple customers can order any one of these. This combined with the problem being non-ordinal makes this a stars and bars problem.
+
+Lets represent each customer's order as a star (*) and we'll delineate between coffee, tea, and water using bars. It might form a table like the one below
+
+\begin{tabular}{c|c|c}
+    Coffee & Tea & Water \\
+    \hline
+    *** & * & ***
+\end{tabular}
+
+Notice how we have 7 stars, one for each customer. We also have two bars that seperate the coffee from tea and tea from water. Instead of figuring out where to put the drinks we will instead try to figure out how many different ways we can place the two bars down to seperate all 7 drink orders. Below is an example
+
+Number of Stars: $n = 7$
+
+Number of Drinks: $k = 3$
+
+Number of Bars: $k - 1 = 3 - 1 = 2$
+
+Total Positions for Bars: $7 + k - 1 = 9$
+
+Total Possible Drink Combinations: $C(n + k - 1, 7) = C(9, 7) = 36$
+
+This leads us to our next theorem
+
+Theorem: If repetition is allowed, the number of selections of n elements from k choices (unlimited and distinct) is 
+\[C(n + k - 1, n) \]
+
+\subsection{Condensed Guide for Premutations and Combinations}
+Below is a table outlining when to use certain formulas
+
+
+\begin{tabular}{c|c|c|}
+Selecting k elements from n & Ordered & Not-Ordered \\ \hline
+No Repeats & $P(n, k)$ & $C(n, k)$ \\
+Repeats & $n^k$ & $C(n + k - 1, n)$ \\
+\end{tabular}
+
+Note that these formulas work when selecting all elements of $n$ (when $k = n$) meaning you won't need to memorize the formula $n!$ for all distinct arrangments of a set.
+
+When finding the permutations of a set that has some non-distinct elements the number of arrangments $n!$ by the number of arrangments of each non-unique element ($(n_1)!$) making the formula
+\[\frac{n!}{(n_1)!(n_2)!\cdots(n_k)!} \]
+
+\section{Probability}
 
 
 
