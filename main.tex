@@ -6,6 +6,7 @@
 \usepackage{cancel}
 \usepackage{hyperref}
 \usepackage{mathdots}
+\usepackage{indentfirst}
 
 \graphicspath{{./graphics}}
 \hypersetup{colorlinks=true, linkcolor=blue}
@@ -529,12 +530,164 @@ Make sure you have the proper $a$ value for the formula you are applying
 You'll notice this is the same proble we did earlier with solving by iteration and we got the same result showing that we did both correctly.
 
 \section{Graph Theory}
-This section will not display any graphs as they are cumbersome to write in LaTeX, instead this section will discuss mostly vocab terms and theorems.
+This section will not display any graphs as they are cumbersome to write in \LaTeX{}, instead this section will discuss mostly vocab terms and theorems.
 
 
 % Bro I've been working on this for the past 9 hours straight what is wrong with me?
 \subsection{Graphs}
+A graph is a non-empty finite set of vertices V and edges E that connect those vertices.
 
+Note: The singular form of vertices is vertex
 
+If an edge e goes from vertex A to vertex B then
+\begin{itemize}
+    \item e joins A and B
+    \item A and B are adjacent vertices
+    \item e is incident w/ B and vice versa
+    \item e is incident w/ A and vice versa
+\end{itemize}
 
+A simple graph contains no edges that connect a vertex to itself (loop) and there is only one edge between two vertices max
+
+The degree of a vertex V, denoted $deg(V)$, is the number of edges incident to V.
+
+Theorem: The sum of the degrees of all vertices is equal to twice the number of edges
+
+This is because every edge connects two vertices so every edge is counted twice when considering degrees
+
+A directed graph is a graph whose edges can only be traversed in specific directions (they are not bi-directional). Directed graphs have indegree (the number of edges going out of that vertex) and outdegree (the number of edges going out of that vertex)
+
+A multigraph is a graph which can contain self connecting edges (loops) and multiple edges between two vertices (parallel edges)
+
+A complete graph $k_n$ is a graph of n vertices where each vertice is connected to every other. It has n vertices.
+
+A weighted graph is a graph where each edge is assigned a numeric value called a weight
+
+\subsubsection{Adjacency Matrices}
+One method of representing graphs is to use a matrix. See the example below
+\[\begin{bmatrix}
+0 & 1 & 1 \\
+1 & 0 & 1 \\
+1 & 1 & 0
+\end{bmatrix}\]
+
+The ones denote there is an edge from the element assigned to the row to the element assigned to the column. So in the matrix above the first vertex connects to the second and third vertex but does not connect to itself.
+
+For simple graphs the transposition of the matrix is the same as the matrix. Matrix transposition is when you swap the rows and columns so row one becomes column one.
+
+When there are parallel edges the adjacency matrix entry for the corresponding vertex will be equal to the number of edges going into it (2 parallel edges means a 2 at that entry).
+
+For simple graphs the number of entries of row i is the degree of vertex $V_i$
+
+For directed graphs the number of entries of row i is the outdegree of vertex $V_i$. The number of entries of column i is the indegree of vertex $V_i$
+
+\subsubsection{Adjacency Lists}
+Another method for representing graphs is an adjacency list. See the example below
+
+A$\colon$ B, C
+
+B$\colon$ A, C
+
+C$\colon$ A, B, D
+
+D$\colon$ C
+
+Looking at A, the list indicates that vertex A connects to vertices B and C.
+
+\subsubsection{Isomorphisms}
+An isomorphism is a correspondance between the vertex labellings of two graphs. Two graphs are said to be isomorphic if relabeling the vertices of one can result in the same graph as the other. These two graphs will have equivilent degrees for each vertex.
+
+\subsubsection{Bipartite Graphs}
+A bipartite graph is a graph whose vertices can be split into two disjoint non-empty sets so that the only edges are between those two sets (no set has an edge between its own members). 
+
+A complete bipartite graph $K_{a,b}$ is a graph where all $a$ vertices connect to all $b$ vertices. A complete bipartite graph has $a \times b$ total edges
+
+\subsubsection{Paths}
+A path from vertices $V$ to $U$ is a list of vertices and edges incident to those vertices which start at $V$ and end at $U$
+
+The length of a $UV$ path is the number of edges on the path.
+
+A simple $UV$ path is a path from $U$ to $V$ that contains no repeat vertices.
+
+Theorem: Every $UV$ path has a simple $UV$ path
+
+A graph is connected if there is a path between every pair of vertices
+
+A cycle is a path with no repeated vertices that starts and ends with the same vertex.
+
+\subsubsection{Euler and Hamiltonian}
+An Euler Path is a path that includes every edge of a graph only once and starts and ends with different vertices
+
+An Euler Circuit is an Euler path but instead starts and ends with the same vertex
+
+A Hamiltonian Path is a path that includes every vertices only once and starts and ends with difference vertices
+
+A Hamiltonian Cycle is a Hamiltonian path but instead starts and ends with the same vertex
+
+A non-directed graph has an Euler circuit if every vertex has even degreee. A directed graph has an Euler circuit if every vertex has $indeg = outdeg$.
+
+A non-directed graph has an Euler path if every vertex except 2 have even degree. A directeed graph has an Euler path if every vertex except two have $indeg = outdeg$, one having +1 indeg the other had +1 outdeg
+
+A nondirected graph has a Hamiltonian cycle if each vertex is at least $\frac{n}{2}$ where n is the total number of vertices.
+
+\subsubsection{Shortest Path}
+Methods for finding shortest path
+\begin{itemize}
+\item Breadth First Search --- Unweighteed Graphs
+\item Dijksra's Algorithm --- Weighted Graphs
+\end{itemize}
+
+\subsubsection{Number of Paths}
+The number of paths of length $m$ from vertices $V_i$ to $V_j$ is the ijth entry of the adjacency matrix to the $m$ power
+
+\includegraphics[width=0.9\linewidth]{2x2-matrix-formula.png}  % Too lazy to write this, got it from https://www.mymathtables.com/calculator/matrix/2-cross-2-matrix-multiplication.html
+
+\subsection{Graph Coloring}
+A coloring of a graph is an assignment of labels to each vertices such that no two incident vertices have the same color (no vertices that are connected have the same color).
+
+% Why does chi sit below the writing line, gah!
+The chromatic number, denoted $\chi$, is the minimum number of unique colors needed for a graph to be colored
+
+A graph can be colored with 2 colors if it contains no cycles of odd length
+
+The chromatic number of a graph cannot exceed the maximum degree of a vertex in the graph
+
+Complete graphs have $\chi = n$
+
+\subsection{Trees}
+A tree is a connected graph with no cycles, parallel edges, or loops. 
+
+Trees have 1 more vertice than edges
+
+A spanning tree is a tree formed by all the edges of a graph but by removing certain edges of the graph
+
+Any connected graph has a spanning tree
+
+Methods of producing spanning trees
+\begin{itemize}
+    \item Breadth First Search
+    \item Depth First Search
+    \item Prim's Algorithm --- Given a starting vertex returns a minimal or maximal weight tree
+    \item Kruskals' Algorithm --- Given no starting vertex returns a minimal or maximal weight tree
+\end{itemize}
+
+A maximal weight spanning tree is a spanning tree produced from a weighted graph that has the highest total weight. A minimal weight spanning tree is the opposite.
+
+\subsection{Network Flows}
+A network is a weight directed graph with
+\begin{itemize}
+    \item Exactly one vertex of indeg 0, called a source
+    \item Exactly one vertex of outdeg 0, called a sink
+    \item All edge weights are non-negative
+\end{itemize}
+
+An arc is any edge in a network
+
+The edge weight in a network is the capacity
+
+A flow in a network N assign to each arc a flow along that arch such that the flow is no greater than the capacity and the flow in is equal to the flow out for every vertex besides the sink and source.
+
+Theorem: For any flow in a network the flow out of the source is equivilent to the flow into the sink
+
+To find a maximal flow use Flow Augmentation Algorithm
 \end{document}
