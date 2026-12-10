@@ -162,13 +162,13 @@ Transitive
 \[x = y, y = z \implies x = z \]
 }
 
-An equivilence class $\begin{bmatrix}t\end{bmatrix}$ is a set containing all elements $x$ that are equivilent to $t$ in an equivilence relation $R$ (i\@.\@. all element x taken from $(t, x) \in R$). Equivilence classes must be disjoing meaning if one equivilence class contains an element then there is no equivilence class for that element, see below.
+An equivilence class $\begin{bmatrix}t\end{bmatrix}$ is a set containing all elements $x$ that are equivilent to $t$ in an equivilence relation $R$ (i\@.e\@. all element x taken from $(t, x) \in R$). Equivilence classes must be disjoint meaning if one equivilence class contains an element then there is no equivilence class for that element.
 
 \[R = \begin{Bmatrix}(a, a), (a, b), (b, b), (b, a), (c, c)\end{Bmatrix}\]
-\[\begin{bmatrix}a\end{bmatrix} = {a, b}\]
+\[\begin{bmatrix}a\end{bmatrix} = \begin{Bmatrix}a, b\end{Bmatrix}\]
 {\centering Because $b \in \begin{bmatrix}a\end{bmatrix}$ we can't also have a class for b. We could have a class for b if we removed a's class}
-\[\cancel{\begin{bmatrix}b\end{bmatrix} = {2, 1}}\] 
-\[\begin{bmatrix}c\end{bmatrix} = {c}\]
+\[\cancel{\begin{bmatrix}b\end{bmatrix} = \begin{Bmatrix}2, 1\end{Bmatrix}}\] 
+\[\begin{bmatrix}c\end{bmatrix} = \begin{Bmatrix}c\end{Bmatrix}\]
 
 These equivilence classes form what's called a partition. A partition of a set $S$ is a collection of subsets of $S$ whose union is $S$
 
@@ -241,7 +241,7 @@ Mathematical Induction is a method for proving a statement using recursion. The 
 
 Below is a worked out example of the process
 
-\[\text{Prove the sum of the first n odd numbers is} n^2\]
+\[\text{Prove the sum of the first n odd numbers is } n^2\]
 Base Case
 \[n_0 = 1 \text{ The first odd number}\]
 \[n = 1 \text{ The index of the first odd number}\]
@@ -267,15 +267,15 @@ Conclusion
 \underline{Therefore} the sum of the first n odd numbers is $n^2$ by mathematical induction ${}_\blacksquare$
 \[ \]
 
-That's the end of the proof by mathematical induction. The inductive step will always use your inductive hypothesis to prove it. You can see the exact step I use the inductive hypothesis to erase a large portion of the equation. We can sub in the inductive hypothesis since we've proved the base case is true. We know for at least the first value that the statement is true so we know the statement is true for the first k elements where k could be at least one (if the base case is the only one it's true for) or for every number up until a point $k > 1$. So we've ensured that up until some general value $k$ the statement is true. The $2(k + 1) - 1$ value is the first element after k so this statment does not disappear when we sub in our inductive hypothesis since it's 1 bigger than k. After subbing in just work the result out until it matches the statement being made. In our case we needed to show that the $k + 1$ odd number was ${(k + 1)}^2$. 
+That's the end of the proof by mathematical induction. The inductive step will always use your inductive hypothesis to prove it. You can see the exact step I use the inductive hypothesis to erase a large portion of the equation. We can sub in the inductive hypothesis since we've proved the base case is true. We know for at least the first value that the statement is true so we know the statement is true for the first k elements where k could be at least one (if the base case is the only one it's true for) or for every number up until a point $k > 1$. So we've ensured that up until some general value $k$ the statement is true. The $2(k + 1) - 1$ value is the first odd number after the kth odd number so this statment does not disappear when we sub in our inductive hypothesis since it's 1 bigger than k. After subbing in just work the result out until it matches the statement being made. In our case we needed to show that the $k + 1$ odd number was ${(k + 1)}^2$. 
 
-The three dots before te $2k + 1$ just indicate that it's an infinite sequence of all the odd numbers. We wrote out a few odd numbers then wrote three dots and a function that can be used to get the odd value at a certain point. This is just the definition of the sequence of all odd numbers. This is the purpose of that note and it also allowed us to write out a function for what the $k + 1$ odd number would be in terms of $k$ which was $2(k + 1) - 1$
+The three dots before te $2k + 1$ just indicate that it's an infinite sequence of all the odd numbers. We wrote out a few odd numbers then wrote three dots and a function that can be used to get the kth odd number. This is just the definition of the sequence of all odd numbers. This is the purpose of that note and it also allowed us to write out a function for what the $k + 1$ odd number would be in terms of $k$ which was $2(k + 1) - 1$
 
-In general the left hand side (LHS) will be your sequence you are trying to morph and the right hand side (RHS) is the statement for $k + 1$. Additionally your inductive hypothesis should state that we are assuming and the conclusion should contain a conclusory word like therefore. You can end your proof with a little symbol like a black square.
+In general the left hand side (LHS) will be your sequence you are trying to morph and the right hand side (RHS) is the statement for $k + 1$. Additionally your inductive hypothesis must state explicitly that you are \underline{assuming} and the conclusion must also contain a conclusory word like \underline{therefore}. You can end your proof with a little symbol like a black square (some authors will write `quod erat demonstrandum' (Q.E.D) meaning `that which was to be demonstrated').
 
 \section{Combinations and Permutations}
 \subsection{Multiplication, Addition, and Pigeon Hole Principles}
-The multiplication principle states that a procedure with k steps where step 1 can be done in $n_1$ ways, step 2 in $n_2$ ways, and step k in $n_k$ ways then the procedure can be done in $n_1 \times n_2 \times \cdots \times n_k$ ways. Below is a fleshed out example of this in practice
+The multiplication principle states that if a procedure has k steps where step 1 can be done in $n_1$ ways, step 2 in $n_2$ ways, and step k in $n_k$ ways then the procedure can be done in $n_1 \times n_2 \times \cdots \times n_k$ ways. Below is a fleshed out example of this in practice
 
 Jeremy wants to create a document for his English writing class. He wants to make the document look pretty and has a few ideas of how the document could look. Jeremy has his eye on 3 backgrounds, 4 font styles, and 3 font colors. How many ways can he format the document from these options if his document can have one background, one font style, \underline{and} one font color
 
@@ -289,7 +289,7 @@ Total Ways $= n_1 \times n_2 \times n_3 = 3 \times 4 \times 3 = 36$
 
 The multiplication principle is often accompanied by the word `and' somewhere in the question.
 
-The additional principle states that if there are $n_1$ ways to select one item, $n_2$ ways to select a different item, or $n_k$ ways to select the kth item then there are $n_1 + n_2 + \cdots + n_k$ ways to pick an item. Below is a worked out example of this principle
+The additional principle states that if there are $n_1$ ways to select one item, $n_2$ ways to select a different item, \underline{or} $n_k$ ways to select the kth item then there are $n_1 + n_2 + \cdots + n_k$ ways to pick an item. Below is a worked out example of this principle
 
 Holly is deciding on a drink to order at a resturant. The resturant has 12 varities of soda, black tea, 4 varities of alcohol, and water. If Holly only wants to order one drink, how many types of drinks can she order.
 
@@ -305,7 +305,7 @@ Total Ways = $n_1 + n_2 + n_3 + n_4 = 12 + 1 + 4 + 1 = 18$
 
 Here Holly can order a soda \underline{or} tea \underline{or} alcohol \underline{or} water. This means the total number of choices is the total number of drinks by the addition priniciple. Often times the addition principle will be accompanied by the word `or'.
 
-The pigeon hole principle states that if the number of items is more than k times the number of containers for those items then some container must have at least $k + 1$ items. In other words, if we have more items than containers some containers are going to need to store more items.
+The pigeon hole principle states that if the number of items is more than k times the number of containers for those items then some container must have at least $k + 1$ items. In other words, if we have more items than containers some containers are going to need to store more than one item. Futhermore if we have more than 2 times as many items as containers then some container must carry at least 3 items, same goes for 3 times as many items and 4 items in a container and so on (this is what $k$ means in the stated principle).
 
 Say Abe has 5 pairs of blue sock and 4 pairs of black socks in a drawer. Abe does not fold his socks together so they remain strewn about randomly in the drawer. How many socks must Abe pull out before he absolutely has a pair of blue socks.
 
@@ -314,6 +314,14 @@ In the worst case Abe pulls out all his black socks (8 socks) before pulling out
 \subsection{Permutations and Combinations without Repetition}
 A permutation of a set is an ordering of its elements. With permutations the order of the elements matters. 
 
+A factorial is a mathematical operation performed on integers. It is denoted with $x!$ where x is some integer. Below is a few examples of how to solve them
+
+\[4! = 4 * 3 * 2 * 1 \]
+\[7! = 7 * 6 * 5 * 4 * 3 * 2 * 1\]
+\[0! = 1 \text{ This is a unique case}\]
+\[\frac{7!}{5!} = \frac{7 * 6 * 5!}{5!} = 7 * 6\]
+
+% Calling the elements of a set distinct is redundant but it does put more emphasis on uniquity
 Theorem: There are exactly $n!$ permutations of a set of n distinct objects (see example below)
 
 Consider the string of characters `How are u'. How many distinct phrases can be formed from the characters of the string if all character must be used (spaces are not part of string).
@@ -441,6 +449,14 @@ Lets represent each customer's order as a star (*) and we'll delineate between c
     *** & * & ***
 \end{tabular}
 
+Or
+
+\begin{tabular}{c|c|c}
+    Coffee & Tea & Water \\
+    \hline
+     & *** & ****
+\end{tabular}
+
 Notice how we have 7 stars, one for each customer. We also have two bars that seperate the coffee from tea and tea from water. Instead of figuring out where to put the drinks we will instead try to figure out how many different ways we can place the two bars down to seperate all 7 drink orders. Below is an example
 
 Number of Stars: $n = 7$
@@ -468,15 +484,15 @@ No Repeats & $P(n, k)$ & $C(n, k)$ \\
 Repeats & $n^k$ & $C(n + k - 1, n)$ \\
 \end{tabular}
 
-Note that these formulas work when selecting all elements of $n$ (when $k = n$) meaning you won't need to memorize the formula $n!$ for all distinct arrangments of a set.
+Note that these formulas work when selecting all elements of $n$ (when $k = n$) meaning you won't need to memorize the formula $n!$ for all distinct arrangments of a set. You don't need to memorize $n!$ since if we are picking all n elements the permuatation works out to be $\frac{n!}{(n-n)!} = n!$
 
-When finding the permutations of a set that has some non-distinct elements the number of arrangments $n!$ by the number of arrangments of each non-unique element ($(n_1)!$) making the formula
+When finding the permutations of a collection of items that has some non-distinct elements, divide the number of arrangments $n!$ by the number of arrangments of each non-unique element ($(n_1)!$) making the formula
 \[\frac{n!}{(n_1)!(n_2)!\cdots(n_k)!} \]
 
 \subsection{Probability}
 Probability follows naturally from permuatations and combinations.
 
-An experiment is ome procedure that results in an outcome
+An experiment is some procedure that results in an outcome
 
 The sample space, denoted $S$, is the set of all possible outcomes of an experiment. In other words the sample space is a set containing everything that could happen in an experiment.
 
@@ -513,7 +529,9 @@ Now we can see the pattern and write it down
 \[\parallel \]
 \[S_n = 2^n(6) - 10 \]
 
-We start by noticing that we have a power of 2 to whatever element number, n, of S we are on multiplied by $-4$ so that becomes $2^n(-4)$. The other part uses the equation earlier I mentioned was important. From there it's just algebra until you simplify it into a nice form.
+We start by noticing that we have a power of 2 to whatever element number, n, of S we are on multiplied by $-4$ so that becomes $2^n(-4)$. The other part uses the equation earlier I mentioned was important. From there it's just algebra until you simplify it into a nice form. 
+
+You may be wondering where the 10 being multiplied comes from. This is because the equation mentioned before assumes we have coeffecients of 1 on all x (2 is our x) terms so we pull the 10 out to make it that way.
 
 \subsection{Solve by Difference Equations}
 Another method for solving recurrance relations is to use difference equations. These are far easier to perform but require memorizing a formula. Below are the two variants of this
@@ -533,7 +551,7 @@ Make sure you have the proper $a$ value for the formula you are applying
 \[\parallel\]
 \[S_n = 2^n(6) - 10\]
 
-You'll notice this is the same proble we did earlier with solving by iteration and we got the same result showing that we did both correctly.
+You'll notice this is the same problem we did earlier with solving by iteration and we got the same result indicating that we probably did both correctly.
 
 \section{Graph Theory}
 This section will not display any graphs as they are cumbersome to write in \LaTeX{}, instead this section will discuss mostly vocab terms and theorems.
@@ -579,11 +597,11 @@ One method of representing graphs is to use a matrix. See the example below
 
 The ones denote there is an edge from the element assigned to the row to the element assigned to the column. So in the matrix above the first vertex connects to the second and third vertex but does not connect to itself.
 
-For simple graphs the transposition of the matrix is the same as the matrix. Matrix transposition is when you swap the rows and columns so row one becomes column one.
+For simple graphs the transposition of the matrix is the same as the matrix. Matrix transposition is when you swap the rows and columns so row one becomes column one. You can see this above as the first row is the same as the first column, same with the second column and second row, and so on.
 
 When there are parallel edges the adjacency matrix entry for the corresponding vertex will be equal to the number of edges going into it (2 parallel edges means a 2 at that entry).
 
-For simple graphs the number of entries of row i is the degree of vertex $V_i$
+For simple undirected graphs the number of entries of row i is the degree of vertex $V_i$
 
 For directed graphs the number of entries of row i is the outdegree of vertex $V_i$. The number of entries of column i is the indegree of vertex $V_i$
 
@@ -604,7 +622,7 @@ Looking at A, the list indicates that vertex A connects to vertices B and C.
 An isomorphism is a correspondance between the vertex labellings of two graphs. Two graphs are said to be isomorphic if relabeling the vertices of one can result in the same graph as the other. These two graphs will have equivilent degrees for each vertex.
 
 \subsubsection{Bipartite Graphs}
-A bipartite graph is a graph whose vertices can be split into two disjoint non-empty sets so that the only edges are between those two sets (no set has an edge between its own members). 
+A bipartite graph is a graph whose vertices can be split into two disjoint non-empty sets so that the only edges are between those two sets (no set of vertices has an edge between its own members). 
 
 A complete bipartite graph $K_{a,b}$ is a graph where all $a$ vertices connect to all $b$ vertices. A complete bipartite graph has $a \times b$ total edges
 
@@ -626,7 +644,7 @@ An Euler Path is a path that includes every edge of a graph only once and starts
 
 An Euler Circuit is an Euler path but instead starts and ends with the same vertex
 
-A Hamiltonian Path is a path that includes every vertices only once and starts and ends with difference vertices
+A Hamiltonian Path is a path that includes every vertex only once and starts and ends with difference vertices
 
 A Hamiltonian Cycle is a Hamiltonian path but instead starts and ends with the same vertex
 
@@ -639,17 +657,17 @@ A nondirected graph has a Hamiltonian cycle if each vertex is at least $\frac{n}
 \subsubsection{Shortest Path}
 Methods for finding shortest path
 \begin{itemize}
-\item Breadth First Search --- Unweighteed Graphs
+\item Breadth First Search --- Unweighted Graphs
 \item Dijksra's Algorithm --- Weighted Graphs
 \end{itemize}
 
 \subsubsection{Number of Paths}
-The number of paths of length $m$ from vertices $V_i$ to $V_j$ is the ijth entry of the adjacency matrix to the $m$ power
+The number of paths of length $m$ from vertices $V_i$ to $V_j$ is the ijth entry of the adjacency matrix to the $m$ power. Below is a graphic showing how to do matrix multiplication.
 
 \includegraphics[width=0.9\linewidth]{2x2-matrix-formula.png}  % Too lazy to write this, got it from https://www.mymathtables.com/calculator/matrix/2-cross-2-matrix-multiplication.html
 
 \subsection{Graph Coloring}
-A coloring of a graph is an assignment of labels to each vertices such that no two incident vertices have the same color (no vertices that are connected have the same color).
+A coloring of a graph is an assignment of labels to each vertices such that no two adjacent vertices have the same color (no vertices that are connected have the same color).
 
 % Why does chi sit below the writing line, gah!
 The chromatic number, denoted $\chi$, is the minimum number of unique colors needed for a graph to be colored
@@ -658,7 +676,7 @@ A graph can be colored with 2 colors if it contains no cycles of odd length
 
 The chromatic number of a graph cannot exceed the maximum degree of a vertex in the graph
 
-Complete graphs have $\chi = n$
+Complete graphs, $k_n$, have $\chi = n$
 
 \subsection{Trees}
 A tree is a connected graph with no cycles, parallel edges, or loops. 
@@ -680,7 +698,7 @@ Methods of producing spanning trees
 A maximal weight spanning tree is a spanning tree produced from a weighted graph that has the highest total weight. A minimal weight spanning tree is the opposite.
 
 \subsection{Network Flows}
-A network is a weight directed graph with
+A network is a weighted directed graph with
 \begin{itemize}
     \item Exactly one vertex of indeg 0, called a source
     \item Exactly one vertex of outdeg 0, called a sink
@@ -691,7 +709,7 @@ An arc is any edge in a network
 
 The edge weight in a network is the capacity
 
-A flow in a network N assign to each arc a flow along that arch such that the flow is no greater than the capacity and the flow in is equal to the flow out for every vertex besides the sink and source.
+A flow in a network N assigns to each arc a flow along that arc such that the flow is no greater than the capacity and the flow in is equal to the flow out for every vertex besides the sink and source.
 
 Theorem: For any flow in a network the flow out of the source is equivilent to the flow into the sink
 
